@@ -2,6 +2,8 @@
 
 Live page: <https://devpost.com/software/trip-relay>
 
+Final pass order and video decision: [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md).
+
 Edit the project story itself. An **Update** is a progress log and does not replace the stale sections below. The source text is [`docs/DEVPOST.md`](DEVPOST.md); copy each named section from there.
 
 Copy the rendered text from the GitHub view, not the raw Markdown: Devpost does not render backticks, so remove them or use Devpost's code formatting.
@@ -54,7 +56,7 @@ It covers 35 unit tests, 67 local browser checks, 13 hosted consent/receipt chec
 
 Replace the **Protocol and consent** bullet with the current one in `docs/DEVPOST.md`.
 
-Replace the **Hosted boundary** bullet with the current one. It now records the 2026-11-28 13/13 consent pass and the 10/10 keyless-demo pass.
+Replace the **Hosted boundary** bullet with the current one. It now records the 2026-11-30 13/13 consent pass and the 10/10 keyless-demo pass.
 
 Keep **Live Otari call: not yet recorded** and **Scope** as they are.
 
@@ -105,15 +107,15 @@ The redesign adds a hotel hero image and refreshes the drawer screenshots. Repla
 
 All seven were recaptured from the deployed pair on 2026-11-28. The consent, answer, and receipt shots use the keyless demo and show the real `pham-canh.github.io.` origin plus the visible `MOCK LLM` label.
 
-## 7. When Lolo's English video is live
+## 7. When the final video is live
 
 Do the Devpost and YouTube edits in one pass, after the new video is public and plays without signing in:
 
-1. Check the video in a private window: English narration, entrant voice (not AI), the consent card and **0 requests before Allow** are visible, the `⚠ MOCK LLM` badge is visible, and the title is `Trip Relay — 0 hotel requests before Allow | Open Agentic Web Challenge`.
+1. Check the video in a private window: the entrant's own voice (not AI), the consent card and **0 requests before Allow** are visible, the `⚠ MOCK LLM` badge is visible, English subtitles or English narration is present, and the title is `Trip Relay — 0 hotel requests before Allow | Open Agentic Web Challenge`.
 2. Put the new URL in the Devpost **Demo video** field.
-3. Replace the old “Vietnamese narration” sentence in `docs/DEVPOST.md` and `docs/YOUTUBE.md` with the English-video wording; keep the old 1:46 cut only as a backup.
+3. Replace the demo video URL in the **Demo video** section and in **Links**; the story text is already video-agnostic, so no language or duration sentence needs editing.
 4. Update the Devpost story with the sections above: tagline, hook, numbers, Built With, gallery, credits.
-5. Replace the YouTube thumbnail with `docs/youtube-thumbnail.png` and paste the description/tags from `docs/VIDEO-BRIEF-EN.md`.
+5. Replace the YouTube thumbnail with `docs/youtube-thumbnail.png` and paste the description/tags: `docs/VIDEO-BRIEF-EN.md` for the English cut, `docs/YOUTUBE.md` or the runbook block for the Vietnamese cut.
 6. Re-run `node scripts/check-links.mjs`; no site code changes are expected.
 7. Keep the old video public until the new one is confirmed, then update the submission link.
 

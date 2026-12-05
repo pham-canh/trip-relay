@@ -1,5 +1,11 @@
 # YouTube upload
 
+> For the final 88-second re-upload, use the step-by-step block in
+> [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) §3.5. If the English
+> narrator records the cut, the matching title, description, and upload steps are in
+> [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md). This file keeps the 1:46 upload
+> reference and the channel-level steps.
+
 ## Title
 
 ```

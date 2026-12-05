@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,500
+Booking a flight and a hotel means two websites.
+
+2
+00:00:04,500 --> 00:00:09,000
+The airline sells the flight; the hotel describes the room.
+
+3
+00:00:09,000 --> 00:00:13,000
+Neither can answer my real question, and the handoff is invisible.
+
+4
+00:00:13,000 --> 00:00:17,500
+This is Skyline Air. I'll pick a flight, use the demo passenger, and book it.
+
+5
+00:00:17,500 --> 00:00:24,000
+The SKY reference is the confirmation.
+
+6
+00:00:24,000 --> 00:00:29,000
+Now I'll ask Harbor Hotel about a room.
+
+7
+00:00:29,000 --> 00:00:34,000
+Before anything leaves this page, the consent card shows the exact origin, purpose, and request.
+
+8
+00:00:34,000 --> 00:00:39,000
+Until I press Allow, the hotel receives zero requests.
+
+9
+00:00:39,000 --> 00:00:43,000
+Decline, and the hotel is never contacted.
+
+10
+00:00:43,000 --> 00:00:47,000
+The receipt records the refusal, with no peer fetch.
+
+11
+00:00:47,000 --> 00:00:51,000
+Ask again and Allow: the browser fetches only the hotel's public network and runs it locally.
+
+12
+00:00:51,000 --> 00:00:56,000
+The badge says MOCK LLM. This is a scripted demo.
+
+13
+00:00:56,000 --> 00:01:00,000
+Every boundary event goes into the Privacy receipt.
+
+14
+00:01:00,000 --> 00:01:05,000
+I can verify the chain, inspect consent and the fetch, download the JSON, and reload without losing it.
+
+15
+00:01:05,000 --> 00:01:10,000
+The hotel publishes data, not an agent server.
+
+16
+00:01:10,000 --> 00:01:14,000
+The caller's browser enforces consent and keeps the key local.
+
+17
+00:01:14,000 --> 00:01:18,000
+One question across two businesses, with a visible boundary, a receipt, and a data-loss check.
+
+18
+00:01:18,000 --> 00:01:22,000
+Try the keyless demo at pham-canh.github.io/trip-relay.
+
+19
+00:01:22,000 --> 00:01:25,000
+The hotel is at pham-canh.github.io. Source is on GitHub.
+
+20
+00:01:25,000 --> 00:01:28,000
+MIT licensed.

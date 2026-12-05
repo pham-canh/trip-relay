@@ -35,7 +35,7 @@ The cut is honest and complete, but it is a screen recording of a product, while
 2. **Replace the raw JSON shot.** Use a three-step diagram: `fetch public manifest → check peer policy → run the data-only network locally`. Highlight one policy line; never show the whole document.
 3. **Replace the terminal with a proof card.** `12/12 attacks blocked`, `0 canary egress`, `35 unit tests`, `67 browser checks`, `13/13 hosted`. Re-record the “fourteen tests” line; do not put a stale number on screen.
 4. **Zoom to the active panel.** Browser at 125–150%, clean profile, no bookmarks or extensions. Crop to the consent card, then the receipt; do not show the full page with empty chat space.
-5. **Make the receipt a hero.** Open it, press **Verify chain**, show the three events, then the reload restore. Give it 8–10 seconds. This is the differentiator.
+5. **Make the receipt a hero.** Open it, press **Verify chain**, show the boundary events, then the reload restore. Give it 8–10 seconds. This is the differentiator.
 6. **Add a step tracker.** `1/5 Book`, `2/5 Ask`, `3/5 Consent`, `4/5 Receipt`, `5/5 Proof` in a corner of every shot.
 7. **End on one action.** `Try the keyless demo — no key needed` with the URL and a QR code. Add `Add your key for a live Otari call` as the secondary line.
 8. **Tighten to about 90 seconds.** The current cut spends 25 seconds on the consent setup and 27 seconds on allow; 15 and 18 are enough.
@@ -58,6 +58,11 @@ The cut is honest and complete, but it is a screen recording of a product, while
 
 ## 90-second shot list
 
+> **Historical review draft.** The final cut uses the 88-second script in
+> [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and
+> [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) §3.2. This table is
+> kept to show what the review asked for; do not record from it.
+
 | Time | Visual | Narration |
 | --- | --- | --- |
 | 0:00–0:08 | Full-screen `0 requests before you say yes`; cut to the consent card | “Your assistant can ask a hotel for you. The question is what leaves your browser before you agree. Here, the answer is nothing.” |
@@ -71,6 +76,9 @@ The cut is honest and complete, but it is a screen recording of a product, while
 | 1:30–1:38 | Closing: keyless demo URL, QR, MIT | “Try the keyless demo, or add your key for a live Otari call. Two sites, one visible boundary.” |
 
 ## Vietnamese narration for the 90-second re-record
+
+> **Historical review draft.** Superseded by the final 88-second script in
+> [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md).
 
 Read this in the entrant's own voice over the new picture. Keep the English subtitles burned in.
 
@@ -108,3 +116,11 @@ These edits improve the current cut, but they cannot fix the stale “fourteen t
 - a closing card with **Try the keyless demo — no key needed** and both URLs.
 
 It still says “fourteen tests” in the narration; the proof card states both the recorded count and the current count. Treat it as a visual upgrade, not the final re-record. The draft is not linked from the submission.
+
+## Final 90-second kit
+
+- Cards: [`docs/video-kit/index.html`](video-kit/index.html) — hook, proof, diagram, closing.
+- Teleprompter: [`docs/video-kit/teleprompter.html`](video-kit/teleprompter.html) — English/Vietnamese narration (`L` to switch), the other language as subtitle, per-segment timer.
+- English subtitles: [`final-video-90s-en.srt`](final-video-90s-en.srt).
+- Vietnamese subtitles: [`final-video-90s-vi.srt`](final-video-90s-vi.srt).
+- Step-by-step runbook: [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md).

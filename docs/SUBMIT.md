@@ -1,12 +1,12 @@
 # Submit Trip Relay
 
-Deadline: **11 January 2027, 16:00 UTC** (8:00am PST). The Devpost form is submitted. The submission video is <https://youtu.be/lDLhXmqXv6I> (Public, 1:46, Vietnamese narration, English subtitles burned in). Remaining: update the live project story and Built With tags (including the four new sections: why agents, two signals, BYOK, community contribution), link the judge guide, post the DLP/receipt update, replace the YouTube thumbnail, and optionally upload the social preview.
+Deadline: **11 January 2027, 16:00 UTC** (8:00am PST). The Devpost form is submitted. The current submission video is <https://youtu.be/lDLhXmqXv6I> (Public, 1:46, Vietnamese narration, English subtitles burned in). **Final pass:** use [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) for the video handoff and the Devpost edit order. **The English narrator records the final 88-second cut** after joining the Devpost team, with [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`video-kit/`](video-kit/README.md); the old 1:46 cut stays public as a fallback until the new one is reviewed. Remaining: update the live project story and Built With tags (including the four new sections: why agents, two signals, BYOK, community contribution), link the judge guide, post the DLP/receipt update, replace the YouTube thumbnail, and optionally upload the social preview.
 
 ## 1. Repository status
 
 `main` is pushed with the entrant-voice cut, the DLP benchmark, the Privacy receipt, per-tab receipt persistence, the keyless demo, the redesigned drawer, and the expanded browser pass (2026-11-28). The `test` job, the benchmark step, and the manual `origin-check` workflow are green. `PROTOCOL.md`, `docs/ORIGIN.md`, `docs/trip-relay-demo.mp4`, and `docs/trip-relay-demo-own-voice.mp4` load on GitHub, and the README says 35 tests plus the benchmark, with `crytobot459@gmail.com` as the Otari contact.
 
-The live pair was redeployed on 2026-11-28 and serves the redesigned drawer UI, the DLP runtime, the Privacy receipt with per-tab persistence, and the keyless demo. The airline is commit `755dd9e` on `gh-pages`; the hotel is commit `088f203` on the `main` branch of `pham-canh/pham-canh.github.io`. `npm run check:origins`, `npm run check:browser` (67/67 local), `npm run check:browser:live` (13/13 hosted, re-run 2026-11-28), and `npm run check:browser:demo` (10/10 hosted, re-run 2026-11-28) pass. A separate live smoke check also confirmed the receipt restores after a reload and clears cleanly. The docs, the origin check, and the browser check live on `main` only.
+The live pair was redeployed on 2026-11-28 and serves the redesigned drawer UI, the DLP runtime, the Privacy receipt with per-tab persistence, and the keyless demo. The airline is commit `755dd9e` on `gh-pages`; the hotel is commit `088f203` on the `main` branch of `pham-canh/pham-canh.github.io`. `npm run check:origins`, `npm run check:browser` (67/67 local), `npm run check:browser:live` (13/13 hosted), and `npm run check:browser:demo` (10/10 hosted) pass; all were re-run on 2026-11-30. A separate live smoke check also confirmed the receipt restores after a reload and clears cleanly. The docs, the origin check, and the browser check live on `main` only.
 
 If a later change needs pushing, the existing Git credentials can push `main`:
 
@@ -91,9 +91,9 @@ The tests and the video use a scripted endpoint; they do not claim a live Otari 
 
 ## 6. Final checks
 
-- [x] The final YouTube upload uses the entrant's own voice (not AI-generated), plays without signing in, is 1:46, and has English subtitles burned into the picture.
+- [x] The current public upload uses the entrant's own voice (not AI-generated), plays without signing in, is 1:46, and has English subtitles burned into the picture. It stays as the fallback until the 88-second English cut is reviewed.
 - [ ] Replace the YouTube thumbnail with `docs/youtube-thumbnail.png`.
-- [ ] Optional: re-record or re-cut with the 90-second plan in [`docs/VIDEO-REVIEW.md`](VIDEO-REVIEW.md); the current 1:46 cut is valid but says “fourteen tests” and shows a raw JSON shot.
+- [ ] Final video: the English narrator is recording the 88-second cut after joining the Devpost team, with [`docs/VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`docs/video-kit/`](video-kit/README.md). Review it, upload it public, then replace the 1:46 URL here and on Devpost. The 1:46 cut stays as the fallback.
 - [x] Both live origins return HTTP 200, and both serve `/runtime/dlp.js` plus the Privacy receipt.
 - [x] `npm run check:origins` passes, and the manual Actions run is green.
 - [x] The hosted consent flow shows 0 hotel requests before **Allow**, 0 after **Decline**, and 11 after **Allow**; the receipt chain verifies.
@@ -107,6 +107,6 @@ The tests and the video use a scripted endpoint; they do not claim a live Otari 
 - [x] No API key appears in the repository or the Devpost copy; the recording uses a scripted endpoint.
 - [ ] The social preview is uploaded in **Settings → Social preview** (`docs/social-preview.png`).
 - [x] The Devpost form is submitted before the deadline; keep the confirmation email.
-- [ ] Update the live Devpost story at <https://devpost.com/software/trip-relay>: it still says 14 tests, a 16-check pass, and the old tagline. Follow the field-by-field edit sheet in [`docs/DEVPOST-EDIT.md`](DEVPOST-EDIT.md); add the Privacy receipt and keyless-demo bullets, and replace the gallery with the seven recaptured images.
+- [ ] Update the live Devpost story at <https://devpost.com/software/trip-relay>: it still says 14 tests, a 16-check pass, and the old tagline. Follow the field-by-field edit sheet in [`docs/DEVPOST-EDIT.md`](DEVPOST-EDIT.md) in the order given by [`docs/FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) §5; add the Privacy receipt and keyless-demo bullets, and replace the gallery with the seven recaptured images.
 - [ ] Fix the Devpost **Built With** tags with the exact list in [`docs/DEVPOST-EDIT.md`](DEVPOST-EDIT.md): Mozilla Otari, Neuro SAN, Playwright, GitHub Actions, IndexedDB.
 - [ ] Post the DLP/receipt update from `docs/DEVPOST.md` after the story is current.

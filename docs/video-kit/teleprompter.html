@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Relay — teleprompter 90s</title>
+<style>
+  @font-face {
+    font-family: "Sora";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("../../site/fonts/sora-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../../site/fonts/manrope-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../../site/fonts/fraunces-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("../../site/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  }
+
+  :root {
+    --ink: #0b172f;
+    --navy: #132750;
+    --blue: #245fd4;
+    --gold: #f7be2b;
+    --cream: #fbf7ee;
+    --muted: #9fb0c9;
+    --line: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #081226; color: #fff; }
+  body {
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    overflow: hidden;
+  }
+  .wrap {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 26vw;
+    gap: 0;
+  }
+  .main {
+    padding: 5vh 5vw 4vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7vw;
+    font-family: "Sora", sans-serif;
+    font-size: 0.95vw;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .chip .dot { width: 0.55vw; height: 0.55vw; border-radius: 50%; background: var(--gold); }
+  .lang {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 0.45vh 0.9vw;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: 0.1em;
+  }
+  .lang:hover, .lang:focus-visible { color: #fff; border-color: var(--gold); outline: none; }
+  .time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1vw;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .time strong { color: #fff; font-weight: 700; }
+  .time.over strong { color: var(--gold); }
+
+  .narration {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 4.1vw;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    max-width: 62vw;
+    margin: 3vh 0;
+  }
+  .narration em { color: var(--gold); font-style: normal; }
+
+  .subtitle {
+    font-size: 1.25vw;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 60vw;
+    font-weight: 600;
+  }
+  .subtitle span {
+    display: inline-block;
+    margin-right: 0.5vw;
+    color: var(--blue);
+    font-family: "Sora", sans-serif;
+    font-size: 0.8vw;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .controls {
+    display: flex;
+    gap: 1.2vw;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85vw;
+    color: var(--muted);
+  }
+  .controls kbd {
+    display: inline-block;
+    padding: 0.25vw 0.45vw;
+    border: 1px solid var(--line);
+    border-radius: 0.3vw;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.8vw;
+  }
+
+  .side {
+    border-left: 1px solid var(--line);
+    padding: 5vh 2.4vw 4vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4vh;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .side .label {
+    font-family: "Sora", sans-serif;
+    font-size: 0.75vw;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .side .screen {
+    font-size: 1.15vw;
+    line-height: 1.45;
+    color: #dfe7f5;
+    font-weight: 600;
+  }
+  .side .overlay {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.9vw;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .side .overlay b { color: #fff; font-weight: 700; }
+  .side .note {
+    margin-top: auto;
+    font-size: 0.85vw;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .bar {
+    height: 0.35vh;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 120ms linear;
+  }
+  .progress {
+    display: flex;
+    gap: 0.45vw;
+    margin-top: 1.2vh;
+  }
+  .progress span {
+    flex: 1;
+    height: 0.35vh;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+  }
+  .progress span.done { background: var(--blue); }
+  .progress span.active { background: var(--gold); }
+
+  .hint {
+    position: fixed;
+    left: 50%;
+    bottom: 1.4vh;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75vw;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .hint.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="main">
+    <div class="top">
+      <div class="chip"><span class="dot"></span><span id="seg-label">01 / 07 · 0:00–0:13</span></div>
+      <button class="chip lang" id="lang" type="button" aria-label="Switch narration language">EN narration</button>
+      <div class="time" id="time"><strong>0.0s</strong> / 13.0s</div>
+    </div>
+
+    <div>
+      <div class="narration" id="narration"></div>
+      <div class="subtitle" id="subtitle"></div>
+    </div>
+
+    <div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="progress" id="progress"></div>
+      <div class="controls">
+        <span><kbd>←</kbd> <kbd>→</kbd> <span id="ctrl-nav">đổi đoạn</span></span>
+        <span><kbd>Space</kbd> <span id="ctrl-timer">chạy/dừng</span></span>
+        <span><kbd>R</kbd> reset</span>
+        <span><kbd>L</kbd> EN/VI</span>
+        <span><kbd>F</kbd> fullscreen</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <div>
+      <div class="label" id="screen-label">Trên màn hình</div>
+      <div class="screen" id="screen"></div>
+    </div>
+    <div>
+      <div class="label" id="overlay-label">Overlay / nhớ</div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+    <div class="note" id="note">
+      Đọc chậm hơn bình thường một chút. Không cần đọc đúng từng chữ nếu lỡ;
+      giữ đúng ý và đúng số. Nếu quá thời gian, cắt hình chứ đừng đọc nhanh.
+    </div>
+  </aside>
+</div>
+<div class="hint" id="hint">← → segments · Space timer · R reset · L EN/VI · F fullscreen</div>
+
+<script>
+  const segments = [
+    {
+      start: 0, end: 13,
+      vn: "Đặt vé máy bay và khách sạn là hai website. Hãng bay bán chuyến bay; khách sạn mô tả phòng. Cả hai đều không trả lời được câu hỏi thật của tôi, và bước chuyển tiếp vô hình.",
+      en: "Booking a flight and a hotel means two websites. The airline sells the flight; the hotel describes the room. Neither can answer my real question, and the handoff is invisible.",
+      screen: "Airline hero. Cuộn chậm xuống Available flights. Không bấm gì.",
+      screen_en: "Airline hero. Slow scroll to Available flights. No clicks.",
+      overlay: "<b>0</b> hotel requests before Allow"
+    },
+    {
+      start: 13, end: 24,
+      vn: "Đây là Skyline Air. Tôi chọn chuyến bay, dùng hành khách demo, và đặt vé. Mã SKY là xác nhận.",
+      en: "This is Skyline Air. I'll pick a flight, use the demo passenger, and book it. The SKY reference is the confirmation.",
+      screen: "Chọn flight card → Your trip → Book trip (demo) → mã SKY-…",
+      screen_en: "Pick a flight card → Your trip → Book trip (demo) → SKY-… reference.",
+      overlay: "<b>SKY-…</b> · no payment"
+    },
+    {
+      start: 24, end: 39,
+      vn: "Giờ tôi hỏi Harbor Hotel về một phòng. Trước khi bất cứ thứ gì rời trang, thẻ đồng ý hiện rõ origin, mục đích và yêu cầu. Cho đến khi tôi bấm Allow, khách sạn nhận zero request.",
+      en: "Now I'll ask Harbor Hotel about a room. Before anything leaves this page, the consent card shows the exact origin, purpose, and request. Until I press Allow, the hotel receives zero requests.",
+      screen: "Ask Skyline → gửi câu hỏi → consent card. Chỉ vào origin và request; chưa bấm Allow.",
+      screen_en: "Ask Skyline → send the question → consent card. Point at origin and request; do not press Allow yet.",
+      overlay: "<b>Allow</b> / Decline · exact origin + request"
+    },
+    {
+      start: 39, end: 51,
+      vn: "Decline, và khách sạn không hề được liên hệ. Biên nhận ghi lại lần từ chối, không có peer fetch. Hỏi lại và Allow: trình duyệt chỉ tải network công khai của khách sạn và chạy nó cục bộ.",
+      en: "Decline, and the hotel is never contacted. The receipt records the refusal, with no peer fetch. Ask again and Allow: the browser fetches only the hotel's public network and runs it locally.",
+      screen: "Decline → Receipt (không có Peer loaded) → hỏi lại → Allow → câu trả lời hotel.",
+      screen_en: "Decline → Receipt (no Peer loaded row) → ask again → Allow → hotel answer.",
+      overlay: "<b>0</b> after Decline · fetch only after Allow"
+    },
+    {
+      start: 51, end: 65,
+      vn: "Huy hiệu ghi MOCK LLM. Đây là demo kịch bản. Mọi sự kiện ranh giới đều vào Privacy receipt. Tôi có thể xác minh chain, xem consent và fetch, tải JSON, và reload mà không mất.",
+      en: "The badge says MOCK LLM. This is a scripted demo. Every boundary event goes into the Privacy receipt. I can verify the chain, inspect consent and the fetch, download the JSON, and reload without losing it.",
+      screen: "Receipt → Verify chain → các event → Download JSON → reload → Verify chain lại.",
+      screen_en: "Receipt → Verify chain → event rows → Download JSON → reload → Verify chain again.",
+      overlay: "<b>Chain verified</b> · redacted JSON"
+    },
+    {
+      start: 65, end: 78,
+      vn: "Khách sạn công bố dữ liệu, không phải agent server. Trình duyệt của người gọi thực thi consent và giữ khóa cục bộ: một câu hỏi xuyên hai doanh nghiệp, với ranh giới hiển thị, biên nhận, và kiểm tra mất dữ liệu.",
+      en: "The hotel publishes data, not an agent server. The caller's browser enforces consent and keeps the key local: one question across two businesses, with a visible boundary, a receipt, and a data-loss check.",
+      screen: "Cắt sang hotel page, cuộn rooms 4–5 giây; hoặc giữ receipt và thêm diagram.",
+      screen_en: "Cut to the hotel page and scroll its rooms for 4–5 seconds; or hold the receipt and add a diagram.",
+      overlay: "Publish → Check → Run <b>locally</b>"
+    },
+    {
+      start: 78, end: 88,
+      vn: "Thử demo không cần khóa tại pham-canh.github.io/trip-relay. Khách sạn ở pham-canh.github.io. Source trên GitHub. Giấy phép MIT.",
+      en: "Try the keyless demo at pham-canh.github.io/trip-relay. The hotel is at pham-canh.github.io. Source is on GitHub. MIT licensed.",
+      screen: "Closing card: URL airline, URL hotel (giữ dấu chấm), repo, MIT.",
+      screen_en: "Closing card: airline URL, hotel URL (keep the trailing dot), repo, MIT.",
+      overlay: "pham-canh.github.io/trip-relay/"
+    }
+  ];
+
+  const narration = document.getElementById("narration");
+  const subtitle = document.getElementById("subtitle");
+  const screenEl = document.getElementById("screen");
+  const overlay = document.getElementById("overlay");
+  const segLabel = document.getElementById("seg-label");
+  const timeEl = document.getElementById("time");
+  const bar = document.getElementById("bar");
+  const progress = document.getElementById("progress");
+  const hint = document.getElementById("hint");
+  const langEl = document.getElementById("lang");
+  const screenLabel = document.getElementById("screen-label");
+  const overlayLabel = document.getElementById("overlay-label");
+  const note = document.getElementById("note");
+  const ctrlNav = document.getElementById("ctrl-nav");
+  const ctrlTimer = document.getElementById("ctrl-timer");
+
+  let lang = "vi";
+  let index = 0;
+  let elapsed = 0;
+  let running = false;
+  let last = 0;
+  let raf = 0;
+
+  segments.forEach(() => {
+    const span = document.createElement("span");
+    progress.appendChild(span);
+  });
+
+  function fmt(seconds) {
+    return `${seconds.toFixed(1)}s`;
+  }
+
+  function render() {
+    const seg = segments[index];
+    const vi = lang === "vi";
+    narration.innerHTML = vi ? seg.vn : seg.en;
+    subtitle.innerHTML = vi ? `<span>EN</span>${seg.en}` : `<span>VI</span>${seg.vn}`;
+    langEl.textContent = vi ? "EN narration" : "VI narration";
+    screenLabel.textContent = vi ? "Trên màn hình" : "On screen";
+    overlayLabel.textContent = vi ? "Overlay / nhớ" : "Overlay / remember";
+    note.textContent = vi
+      ? "Đọc rõ, tốc độ bình thường; mục tiêu 85–88 giây. Không cần đọc đúng từng chữ; giữ đúng ý và đúng số. Nếu quá 90 giây, cắt bớt các cụm từ tùy chọn trong script."
+      : "Speak clearly at a normal pace; target 85–88 seconds. You do not need every word; keep the meaning and the numbers. If you run over 90, trim the optional phrases in the script.";
+    ctrlNav.textContent = vi ? "đổi đoạn" : "segments";
+    ctrlTimer.textContent = vi ? "chạy/dừng" : "start/stop";
+    screenEl.textContent = vi ? seg.screen : seg.screen_en;
+    overlay.innerHTML = seg.overlay;
+    segLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${String(segments.length).padStart(2, "0")} · ${formatClock(seg.start)}–${formatClock(seg.end)}`;
+    [...progress.children].forEach((span, i) => {
+      span.className = i < index ? "done" : i === index ? "active" : "";
+    });
+    updateTime();
+  }
+
+  function formatClock(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function updateTime() {
+    const seg = segments[index];
+    const target = seg.end - seg.start;
+    const pct = Math.max(0, Math.min(100, (elapsed / target) * 100));
+    bar.style.width = `${pct}%`;
+    timeEl.innerHTML = `<strong>${fmt(elapsed)}</strong> / ${fmt(target)}`;
+    timeEl.classList.toggle("over", elapsed > target);
+  }
+
+  function tick(now) {
+    if (!running) return;
+    if (!last) last = now;
+    elapsed += (now - last) / 1000;
+    last = now;
+    updateTime();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    last = 0;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  function reset() {
+    stop();
+    elapsed = 0;
+    updateTime();
+  }
+
+  function go(delta) {
+    index = Math.max(0, Math.min(segments.length - 1, index + delta));
+    reset();
+    render();
+    flashHint();
+  }
+
+  let hintTimer;
+  function flashHint() {
+    hint.classList.add("show");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove("show"), 1800);
+  }
+
+  function toggleLang() {
+    lang = lang === "vi" ? "en" : "vi";
+    document.documentElement.lang = lang;
+    render();
+    flashHint();
+  }
+
+  langEl.addEventListener("click", toggleLang);
+
+  addEventListener("keydown", (event) => {
+    if (event.key === "l" || event.key === "L") {
+      toggleLang();
+    } else if (event.key === "ArrowRight" || event.key === "PageDown") {
+      event.preventDefault();
+      go(1);
+    } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+      event.preventDefault();
+      go(-1);
+    } else if (event.key === " ") {
+      event.preventDefault();
+      running ? stop() : start();
+    } else if (event.key === "r" || event.key === "R") {
+      reset();
+    } else if (event.key === "f" || event.key === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    } else if (/^[1-9]$/.test(event.key)) {
+      index = Number(event.key) - 1;
+      reset();
+      render();
+    }
+  });
+
+  render();
+  flashHint();
+</script>
+</body>
+</html>

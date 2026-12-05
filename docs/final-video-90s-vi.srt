@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,500
+Đặt vé máy bay và khách sạn là hai website.
+
+2
+00:00:04,500 --> 00:00:09,000
+Hãng bay bán chuyến bay; khách sạn mô tả phòng.
+
+3
+00:00:09,000 --> 00:00:13,000
+Cả hai đều không trả lời được câu hỏi thật của tôi, và bước chuyển tiếp vô hình.
+
+4
+00:00:13,000 --> 00:00:17,500
+Đây là Skyline Air. Tôi chọn chuyến bay, dùng hành khách demo, và đặt vé.
+
+5
+00:00:17,500 --> 00:00:24,000
+Mã SKY là xác nhận.
+
+6
+00:00:24,000 --> 00:00:29,000
+Giờ tôi hỏi Harbor Hotel về một phòng.
+
+7
+00:00:29,000 --> 00:00:34,000
+Trước khi bất cứ thứ gì rời trang, thẻ đồng ý hiện rõ origin, mục đích và yêu cầu.
+
+8
+00:00:34,000 --> 00:00:39,000
+Cho đến khi tôi bấm Allow, khách sạn nhận zero request.
+
+9
+00:00:39,000 --> 00:00:43,000
+Decline, và khách sạn không hề được liên hệ.
+
+10
+00:00:43,000 --> 00:00:47,000
+Biên nhận ghi lại lần từ chối, không có peer fetch.
+
+11
+00:00:47,000 --> 00:00:51,000
+Hỏi lại và Allow: trình duyệt chỉ tải network công khai của khách sạn và chạy nó cục bộ.
+
+12
+00:00:51,000 --> 00:00:56,000
+Huy hiệu ghi MOCK LLM. Đây là demo kịch bản.
+
+13
+00:00:56,000 --> 00:01:00,000
+Mọi sự kiện ranh giới đều vào Privacy receipt.
+
+14
+00:01:00,000 --> 00:01:05,000
+Tôi có thể xác minh chain, xem consent và fetch, tải JSON, và reload mà không mất.
+
+15
+00:01:05,000 --> 00:01:10,000
+Khách sạn công bố dữ liệu, không phải agent server.
+
+16
+00:01:10,000 --> 00:01:14,000
+Trình duyệt của người gọi thực thi consent và giữ khóa cục bộ.
+
+17
+00:01:14,000 --> 00:01:18,000
+Một câu hỏi xuyên hai doanh nghiệp, với ranh giới hiển thị, biên nhận, và kiểm tra mất dữ liệu.
+
+18
+00:01:18,000 --> 00:01:22,000
+Thử demo không cần khóa tại pham-canh.github.io/trip-relay.
+
+19
+00:01:22,000 --> 00:01:25,000
+Khách sạn ở pham-canh.github.io. Source trên GitHub.
+
+20
+00:01:25,000 --> 00:01:28,000
+Giấy phép MIT.
