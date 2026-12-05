@@ -15,7 +15,9 @@ Chi tiết gốc vẫn nằm ở [`SUBMIT.md`](SUBMIT.md), [`DEVPOST-EDIT.md`](D
 - Video 1:46 public, giọng entrant, English subtitles burned in.
 - Bản silent 88s đã dựng xong từ browser thật: 1600×900, 30 fps, đúng 88.0s;
   có overlay `0 hotel requests before Allow`, consent, Decline/Allow, receipt
-  verify/download/reload, hotel page và closing card. Chưa có voice.
+  verify/download/reload, hotel page và closing card. Dùng làm reference/fallback.
+- Người dẫn tiếng Anh quay **screen + voice** trên live pair theo brief và guide
+  riêng; editor cắt pause, thêm hook/closing card và phụ đề.
 
 **Chốt 30/11:** sản phẩm đã đóng băng. Bản tiếng Anh 88s do người dẫn mới
 (entrant trên Devpost) thực hiện; không sửa code trừ khi video phát hiện lỗi
@@ -23,10 +25,11 @@ thật.
 
 Còn lại, theo thứ tự ưu tiên:
 
-1. **Video:** đã chốt **hướng A — bản 88s**. Bản silent 88s đã xong; chỉ còn
-   voice của entrant. Người dẫn tiếng Anh (entrant trên Devpost) thu voice theo
-   [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) hoặc script voiceover rút gọn do
-   editor gửi. Bản 1:46 vẫn public làm fallback cho đến khi bản mới được review.
+1. **Video:** đã chốt **hướng A — bản 88s**. Người dẫn tiếng Anh (entrant trên
+   Devpost) quay **screen + voice** trên live pair theo
+   [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) và guide riêng; editor cắt pause,
+   thêm hook/closing card và phụ đề. Bản silent 88s là fallback. Bản 1:46 vẫn
+   public làm fallback cho đến khi bản mới được review.
 2. **Devpost story:** đang là bản cũ — 14 test, 16 browser check, tagline cũ,
    5 ảnh cũ, tags sai. Đây là việc **bắt buộc**, kể cả khi giữ video cũ.
 3. **YouTube thumbnail:** chưa thay; hiện là một frame có developer panel.
@@ -82,12 +85,12 @@ Dù chọn hướng nào, **sửa Devpost story là bắt buộc** vì story đa
   - GitHub repo (tab phụ, chỉ dùng nếu cần).
 - Dùng **keyless demo**: `Ask Skyline` → `Try the scripted demo (no key)`.
   Badge `⚠ MOCK LLM` phải hiện; **đừng che**.
-- Chuẩn bị 4 card: mở sẵn `docs/video-kit/index.html` (xem
+- Editor chuẩn bị 4 card từ `docs/video-kit/index.html` (xem
   `docs/video-kit/README.md`). Đây là 4 card HTML full-screen, đã dùng đúng
   palette kem/navy/gold và font của site; bấm `F` để fullscreen, `←/→` để đổi card.
   Nếu muốn tự làm bằng Keynote/Canva/Figma thì vẫn được.
-- Mở `docs/video-kit/teleprompter.html` khi thu voice: có lời thoại tiếng Việt
-  hoặc tiếng Anh, phụ đề ngôn ngữ còn lại, và timer từng đoạn. Bấm `Space` để
+- Teleprompter `docs/video-kit/teleprompter.html`: mở trên điện thoại hoặc màn
+  hình phụ khi người dẫn thu; **không để trong khung quay**. Bấm `Space` để
   chạy/dừng timer; bấm `L` để đổi VI/EN.
 - Nếu **người dẫn quay bằng tiếng Anh**, giao [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md):
   brief đó khớp 7 đoạn của kit, có click path, lời thoại, export và upload.
@@ -97,13 +100,13 @@ Dù chọn hướng nào, **sửa Devpost story là bắt buộc** vì story đa
 
 | Time | Trên màn hình | Lời thoại tiếng Việt |
 |---|---|---|
-| 0:00–0:13 | Airline hero, cuộn chậm xuống **Available flights** | Đặt vé máy bay và khách sạn là hai website. Hãng bay bán chuyến bay; khách sạn mô tả phòng. Cả hai đều không trả lời được câu hỏi tôi thực sự có, và bước chuyển tiếp thường vô hình. |
+| 0:00–0:13 | Airline hero, cuộn chậm xuống **Available flights** | Đặt vé máy bay và khách sạn là hai website. Hãng bay bán chuyến bay; khách sạn mô tả phòng. Cả hai đều không trả lời được câu hỏi thật của tôi, và bước chuyển tiếp vô hình. |
 | 0:13–0:24 | Chọn flight, **Your trip**, **Book trip (demo)**, mã `SKY-…` | Đây là Skyline Air. Tôi chọn chuyến bay, dùng hành khách demo, và đặt vé. Mã SKY là xác nhận. |
-| 0:24–0:39 | **Ask Skyline** → hỏi hotel → consent card; chỉ vào origin và request | Giờ tôi hỏi Harbor Hotel về một phòng. Trước khi bất cứ thứ gì rời trang, thẻ đồng ý hiện rõ origin, mục đích và yêu cầu. Cho đến khi tôi bấm Allow, khách sạn nhận không yêu cầu nào. |
-| 0:39–0:51 | **Decline** → Receipt (không có `Peer loaded`) → hỏi lại → **Allow** → câu trả lời hotel | Decline — và khách sạn không hề được liên hệ. Biên nhận ghi lại lần từ chối, không có peer fetch. Hỏi lại và Allow: trình duyệt chỉ tải network công khai của khách sạn và chạy nó cục bộ. |
-| 0:51–1:05 | Receipt: **Verify chain**, event, **Download JSON**, reload, verify lại | Huy hiệu ghi MOCK LLM, nên đây là demo kịch bản. Mọi sự kiện ranh giới đều vào Privacy receipt. Tôi có thể xác minh chuỗi hash, xem consent và fetch, tải JSON đã redact, và reload mà không mất. |
-| 1:05–1:18 | Hotel page 4–5 giây, hoặc receipt + diagram | Khách sạn công bố dữ liệu, không phải agent server. Trình duyệt của người gọi thực thi consent và giữ mọi khóa ở phía bạn. Đó là giá trị: một câu hỏi xuyên hai doanh nghiệp, với ranh giới hiển thị, biên nhận, và kiểm tra mất dữ liệu. |
-| 1:18–1:28 | Closing card: URL airline, URL hotel (giữ dấu chấm), repo, MIT | Thử demo không cần khóa tại pham-canh.github.io/trip-relay. Khách sạn ở pham-canh.github.io. Source và protocol trên GitHub. Giấy phép MIT. |
+| 0:24–0:39 | **Ask Skyline** → hỏi hotel → consent card; chỉ vào origin và request | Giờ tôi hỏi Harbor Hotel về một phòng. Trước khi bất cứ thứ gì rời trang, thẻ đồng ý hiện rõ origin, mục đích và yêu cầu. Cho đến khi tôi bấm Allow, khách sạn nhận zero request. |
+| 0:39–0:51 | **Decline** → Receipt (không có `Peer loaded`) → hỏi lại → **Allow** → câu trả lời hotel | Decline, và khách sạn không hề được liên hệ. Biên nhận ghi lại lần từ chối, không có peer fetch. Hỏi lại và Allow: trình duyệt chỉ tải network công khai của khách sạn và chạy nó cục bộ. |
+| 0:51–1:05 | Receipt: **Verify chain**, event, **Download JSON**, reload, verify lại | Huy hiệu ghi MOCK LLM. Đây là demo kịch bản. Mọi sự kiện ranh giới đều vào Privacy receipt. Tôi có thể xác minh chain, xem consent và fetch, tải JSON, và reload mà không mất. |
+| 1:05–1:18 | Hotel page 4–5 giây, hoặc receipt + diagram | Khách sạn công bố dữ liệu, không phải agent server. Trình duyệt của người gọi thực thi consent và giữ khóa cục bộ: một câu hỏi xuyên hai doanh nghiệp, với ranh giới hiển thị, biên nhận, và kiểm tra mất dữ liệu. |
+| 1:18–1:28 | Closing card: URL airline, URL hotel (giữ dấu chấm), repo, MIT | Thử demo không cần khóa tại pham-canh.github.io/trip-relay. Khách sạn ở pham-canh.github.io. Source trên GitHub. Giấy phép MIT. |
 
 Bảng trên là lời thoại **tiếng Việt**. Bản **tiếng Anh cho người dẫn** nằm trong
 [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md), cùng 7 đoạn và timing; teleprompter
@@ -115,16 +118,22 @@ Timing trong SRT là theo shot list này; **retime theo giọng thật** nếu l
 
 ### 3.3. Quay
 
-Cách dễ nhất:
+Cách chính: người dẫn quay **screen + voice** một take liên tục trên live pair,
+theo click path trong guide. Đây là picture cuối; silent cut chỉ là fallback.
 
-1. Quay **screen silent** từng đoạn, mỗi đoạn có 1 giây thừa trước/sau.
-2. Quay **voice riêng** theo script, từng đoạn, rồi sync trong editor.
-3. Hoặc quay một take có mic nếu đã quen; vẫn nên chia đoạn để dễ sửa.
+1. Đặt script trên điện thoại hoặc màn hình phụ, ngoài khung quay.
+2. Quay **browser window + mic** bằng QuickTime hoặc OBS, 30 fps,
+   1600×900 hoặc 1920×1080.
+3. Quay **2 take**, mỗi take **88–95 giây**; để 1 giây pause sau mỗi click.
+4. Gửi raw MP4/MOV; editor cắt pause, thêm hook/closing card và phụ đề.
+
+Fallback: nếu không quay được screen+voice, dùng silent cut 88s và thu voice
+riêng rồi sync.
 
 Lưu ý khi quay:
 
-- Consent card: zoom/crop để card chiếm phần lớn frame; đừng để chat trống.
-- Decline: phải thấy overlay `0 requests` và câu trả lời của assistant.
+- Consent card: editor zoom/crop để card chiếm phần lớn frame; đừng để chat trống.
+- Decline: phải thấy receipt không có `Peer loaded`; editor thêm overlay `0 requests`.
 - Receipt: thấy rõ `Chain verified`, 5 event, reload restore.
 - Không quay terminal/JSON thô; dùng proof card.
 - Không che badge `⚠ MOCK LLM`.

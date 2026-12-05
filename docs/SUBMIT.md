@@ -1,6 +1,6 @@
 # Submit Trip Relay
 
-Deadline: **11 January 2027, 16:00 UTC** (8:00am PST). The Devpost form is submitted. The current submission video is <https://youtu.be/lDLhXmqXv6I> (Public, 1:46, Vietnamese narration, English subtitles burned in). **Final pass:** use [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) for the video handoff and the Devpost edit order. **The English narrator records the final 88-second cut** after joining the Devpost team, with [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`video-kit/`](video-kit/README.md); the old 1:46 cut stays public as a fallback until the new one is reviewed. Remaining: update the live project story and Built With tags (including the four new sections: why agents, two signals, BYOK, community contribution), link the judge guide, post the DLP/receipt update, replace the YouTube thumbnail, and optionally upload the social preview.
+Deadline: **11 January 2027, 16:00 UTC** (8:00am PST). The Devpost form is submitted. The current submission video is <https://youtu.be/lDLhXmqXv6I> (Public, 1:46, Vietnamese narration, English subtitles burned in). **Final pass:** use [`FINAL-VIDEO-AND-SUBMIT.md`](FINAL-VIDEO-AND-SUBMIT.md) for the video handoff and the Devpost edit order. **The English narrator records the screen and voice for the final 88-second cut** after joining the Devpost team, with [`VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`video-kit/`](video-kit/README.md); the old 1:46 cut stays public as a fallback until the new one is reviewed. Remaining: update the live project story and Built With tags (including the four new sections: why agents, two signals, BYOK, community contribution), link the judge guide, post the DLP/receipt update, replace the YouTube thumbnail, and optionally upload the social preview.
 
 ## 1. Repository status
 
@@ -93,7 +93,7 @@ The tests and the video use a scripted endpoint; they do not claim a live Otari 
 
 - [x] The current public upload uses the entrant's own voice (not AI-generated), plays without signing in, is 1:46, and has English subtitles burned into the picture. It stays as the fallback until the 88-second English cut is reviewed.
 - [ ] Replace the YouTube thumbnail with `docs/youtube-thumbnail.png`.
-- [ ] Final video: the English narrator is recording the 88-second cut after joining the Devpost team, with [`docs/VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`docs/video-kit/`](video-kit/README.md). Review it, upload it public, then replace the 1:46 URL here and on Devpost. The 1:46 cut stays as the fallback.
+- [ ] Final video: the English narrator is recording the screen and voice for the 88-second cut after joining the Devpost team, with [`docs/VIDEO-BRIEF-EN.md`](VIDEO-BRIEF-EN.md) and [`docs/video-kit/`](video-kit/README.md). Review it, upload it public, then replace the 1:46 URL here and on Devpost. The 1:46 cut stays as the fallback.
 - [x] Both live origins return HTTP 200, and both serve `/runtime/dlp.js` plus the Privacy receipt.
 - [x] `npm run check:origins` passes, and the manual Actions run is green.
 - [x] The hosted consent flow shows 0 hotel requests before **Allow**, 0 after **Decline**, and 11 after **Allow**; the receipt chain verifies.

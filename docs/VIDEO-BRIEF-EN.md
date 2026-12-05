@@ -1,6 +1,6 @@
 # Trip Relay final video — English narrator brief
 
-For the entrant who records the final English voiceover. The narrator must be
+For the entrant who records the final English demo (screen + voice). The narrator must be
 listed on the Devpost team **before** their voice is used in the submission.
 Do not use a synthetic voice.
 
@@ -40,7 +40,9 @@ The video is for the **Open Agentic Web Challenge**. The rules require:
 - Browser zoom **100%**; hide the bookmarks bar, extensions, and notifications.
 - Close personal tabs, mail, chat, password managers, and anything with a key.
 - Test the mic for 10 seconds: no clipping, no fan noise, quiet room.
-- Open the airline, the hotel, and the teleprompter.
+- Open the airline and the hotel. Put the teleprompter on a phone or second
+  screen; do not show it in the recording.
+- Record the browser window only, not the full desktop.
 - Use the **keyless demo**: **Ask Skyline → Try the scripted demo (no key)**.
 - Keep the **⚠ MOCK LLM — no real model** badge visible. Do not hide it.
 - Never type an API key on camera. Never show a real email or account.
